@@ -1,0 +1,1714 @@
+<!doctype html>
+<html lang="te">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>అఫీజా &amp; రెహాన్</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Montserrat:wght@300;400;500;600&family=Noto+Sans+Telugu:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: light;
+      --maroon-bg: #5a1316;
+      --maroon-deep: #3d0a0c;
+      --maroon-card: #4d0d10;
+      --cream-bg: #f6efe4;
+      --cream-card: #fbf7f0;
+      --gold: #c89d46;
+      --gold-light: #e7c87e;
+      --ink-maroon: #4d0d10;
+      --ink-muted: #6e5c55;
+      --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-silk: cubic-bezier(0.33, 0, 0.2, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+    html.smooth-nav { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--cream-bg);
+      color: var(--ink-maroon);
+      font-family: 'Noto Sans Telugu', 'Montserrat', sans-serif;
+      font-size: 14px;
+      line-height: 1.65;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body.locked { overflow: hidden; height: 100dvh; }
+
+    #grain {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      pointer-events: none;
+      opacity: 0.72;
+    }
+
+    #fx {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .foil {
+      display: inline-block;
+      background-image: linear-gradient(100deg, var(--c1) 0%, var(--c1) 36%, #d9a93f 46%, #fff1bd 50%, #d9a93f 54%, var(--c1) 64%, var(--c1) 100%);
+      background-size: 270% 100%;
+      background-position: 120% 0;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      animation: foilSweep 8.5s var(--ease-silk) infinite;
+    }
+    @keyframes foilSweep {
+      0%, 54% { background-position: 120% 0; }
+      100% { background-position: -25% 0; }
+    }
+
+    /* ================= COVER ================= */
+    #cover-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at 50% 40%, #7d1d22 0%, #3a080b 62%, #1d0406 100%);
+      transform: translate3d(0, 0, 0);
+      will-change: opacity, transform;
+    }
+    #cover-screen.opening .sw,
+    #cover-screen.opening .foil { animation-play-state: paused; }
+    #cover-screen.opening .cover-card::after { animation: none; opacity: 0; }
+    #cover-screen.dismissed { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    .open-glow {
+      position: absolute;
+      left: 50%; top: 50%;
+      width: 100vmax; height: 100vmax;
+      margin: -50vmax 0 0 -50vmax;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 228, 160, 0.45) 0%, rgba(231, 200, 126, 0.16) 28%, rgba(200, 157, 70, 0) 58%);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 1;
+      will-change: transform, opacity;
+    }
+
+    .cover-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 440px;
+      background: var(--cream-card);
+      border-radius: 14px;
+      padding: 50px 36px 56px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(200, 157, 70, 0.42);
+      overflow: hidden;
+      transition: transform 0.45s var(--ease-fluid);
+      will-change: transform, opacity;
+      animation: coverPop 1.15s var(--ease-fluid) both;
+    }
+    @keyframes coverPop {
+      from { opacity: 0; transform: translate3d(0, 24px, 0) scale(0.975); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    .cover-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 38%, rgba(255, 240, 200, 0.24) 50%, transparent 62%);
+      background-size: 280% 100%;
+      animation: paperSheen 10.5s var(--ease-silk) infinite;
+      pointer-events: none;
+      z-index: 4;
+    }
+    @keyframes paperSheen {
+      0%, 42% { background-position: 130% 0; }
+      100% { background-position: -30% 0; }
+    }
+
+    .cover-arabesque-frame {
+      position: absolute;
+      inset: 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(200, 157, 70, 0.32);
+      box-shadow: inset 0 0 0 3px rgba(251, 247, 240, 1), inset 0 0 0 4px rgba(200, 157, 70, 0.18);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .cover-rose-tl, .cover-rose-br {
+      position: absolute;
+      width: 112px;
+      height: 112px;
+      pointer-events: none;
+      z-index: 2;
+      overflow: visible;
+      filter: drop-shadow(0 5px 7px rgba(40, 8, 10, 0.25));
+      will-change: transform;
+    }
+    .cover-rose-tl {
+      top: -6px;
+      left: -6px;
+      transform-origin: center;
+      animation: petalSwayTL 8.5s var(--ease-silk) infinite;
+    }
+    .cover-rose-br {
+      bottom: 6px;
+      right: 6px;
+      transform-origin: center;
+      animation: petalSwayBR 8.5s var(--ease-silk) infinite;
+    }
+    @keyframes petalSwayTL {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(1.3deg) scale(1.022); }
+    }
+    @keyframes petalSwayBR {
+      0%, 100% { transform: rotate(180deg) scale(1); }
+      50% { transform: rotate(178.7deg) scale(1.022); }
+    }
+
+    .cover-inner { position: relative; z-index: 3; }
+
+    .cover-bismillah {
+      font-family: 'Amiri', serif;
+      font-size: 1.38rem;
+      color: var(--gold);
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    .cover-heart-circle {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 14px;
+      border-radius: 52% 48% 55% 45% / 48% 55% 45% 52%;
+      background: radial-gradient(circle at 35% 30%, #8a1e24, #3c090c 75%);
+      color: var(--cream-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      box-shadow: 0 8px 18px rgba(77, 13, 16, 0.35), 0 0 0 2px rgba(200, 157, 70, 0.38);
+      animation: sealPulse 3.8s var(--ease-silk) infinite;
+      will-change: transform;
+    }
+    @keyframes sealPulse {
+      0%, 100% { transform: scale(1); }
+      16% { transform: scale(1.06); }
+      34% { transform: scale(1); }
+    }
+
+    .cover-names {
+      font-family: 'Noto Sans Telugu', 'Cormorant Garamond', serif;
+      font-size: 1.95rem;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      color: var(--maroon-card);
+      line-height: 1.3;
+    }
+    .cover-names .foil { --c1: #4d0d10; }
+    .cover-amp {
+      display: block;
+      font-family: 'Noto Sans Telugu', 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      color: var(--maroon-card);
+      margin: 2px 0;
+    }
+    .cover-flourish { color: var(--gold); font-size: 0.9rem; margin: 12px 0 14px; letter-spacing: 4px; }
+    .cover-date { font-family: 'Noto Sans Telugu', 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 500; color: var(--maroon-card); margin-bottom: 10px; }
+    .cover-cordially { font-family: 'Noto Sans Telugu', 'Cormorant Garamond', serif; font-style: italic; font-size: 1.12rem; color: #5a4643; margin-bottom: 20px; }
+    .btn-open {
+      position: relative;
+      background: linear-gradient(180deg, #6a1318, #44090c);
+      color: var(--cream-card);
+      border: 1px solid rgba(231, 200, 126, 0.5);
+      padding: 10px 34px;
+      border-radius: 999px;
+      font-family: 'Noto Sans Telugu', 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      font-weight: 500;
+      letter-spacing: 0.6px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(77, 13, 16, 0.35);
+      transition: transform 0.32s var(--ease-fluid), box-shadow 0.32s var(--ease-fluid);
+      overflow: hidden;
+      will-change: transform;
+    }
+    .btn-open::after {
+      content: "";
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 40%;
+      left: -60%;
+      background: linear-gradient(100deg, transparent, rgba(255, 235, 170, 0.4), transparent);
+      transform: skewX(-18deg);
+      animation: btnGlint 5.4s var(--ease-silk) infinite;
+    }
+    @keyframes btnGlint { 0%, 60% { left: -60%; } 100% { left: 130%; } }
+    .btn-open:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(77, 13, 16, 0.45); }
+    .btn-open:active { transform: translateY(1px) scale(0.985); }
+
+    /* ================= MAIN ================= */
+    .invite-wrapper {
+      position: relative;
+      max-width: 740px;
+      margin: 0 auto;
+      background-color: var(--cream-bg);
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(200, 157, 70, 0.12), transparent 45%),
+        radial-gradient(circle at 82% 52%, rgba(200, 157, 70, 0.1), transparent 50%),
+        radial-gradient(circle at 50% 88%, rgba(90, 19, 22, 0.06), transparent 55%);
+      padding: 28px 36px 96px;
+      text-align: center;
+    }
+
+    .islamic-side-filigree {
+      position: absolute;
+      top: 190px;
+      width: 44px;
+      height: 540px;
+      opacity: 0.4;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .islamic-filigree-left { left: 6px; }
+    .islamic-filigree-right { right: 6px; transform: scaleX(-1); }
+    .tw { animation: twinkle 4.8s var(--ease-silk) infinite; }
+    @keyframes twinkle { 0%, 100% { opacity: 0.48; } 50% { opacity: 1; } }
+
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translate3d(0, 26px, 0);
+      transition: opacity 0.95s var(--ease-fluid), transform 0.95s var(--ease-fluid);
+      will-change: transform, opacity;
+    }
+    .reveal-on-scroll.visible { opacity: 1; transform: translate3d(0, 0, 0); }
+
+    .lantern-wrap {
+      position: absolute;
+      top: 0;
+      width: 54px;
+      height: 112px;
+      cursor: pointer;
+      z-index: 5;
+      overflow: visible;
+      transform-origin: 50% 0;
+      animation: lanternSway 6.2s var(--ease-silk) infinite;
+      transition: filter 0.85s var(--ease-fluid);
+      will-change: transform, filter;
+    }
+    .lantern-left { left: 22px; }
+    .lantern-right { right: 22px; animation-delay: -3.1s; animation-duration: 6.8s; }
+    @keyframes lanternSway {
+      0%, 100% { rotate: -2.2deg; }
+      50% { rotate: 2.2deg; }
+    }
+    .lantern-wrap .halo, .lantern-wrap .flame, .lantern-wrap .glow { transition: opacity 0.9s var(--ease-fluid); }
+    .lantern-wrap .halo { opacity: 0; pointer-events: none; }
+    .lantern-wrap .flame { opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; }
+    .lantern-wrap .glow { opacity: 0.16; }
+    .lantern-wrap.lit { filter: drop-shadow(0 0 8px rgba(255, 200, 100, 0.5)); }
+    .lantern-wrap.lit .halo { animation: haloFlick 3.8s var(--ease-silk) infinite; opacity: 1; }
+    .lantern-wrap.lit .flame { opacity: 1; animation: flameFlick 2.3s var(--ease-silk) infinite; }
+    .lantern-wrap.lit .glow { opacity: 1; animation: glowFlick 3.2s var(--ease-silk) infinite; }
+    @keyframes flameFlick {
+      0%, 100% { transform: scale(1, 1) skewX(0deg); }
+      25% { transform: scale(0.96, 1.06) skewX(-2.2deg); }
+      50% { transform: scale(1.02, 0.97) skewX(2deg); }
+      75% { transform: scale(0.97, 1.05) skewX(-1.5deg); }
+    }
+    @keyframes haloFlick { 0%, 100% { opacity: 0.85; } 50% { opacity: 1; } }
+    @keyframes glowFlick { 0%, 100% { opacity: 0.92; } 50% { opacity: 1; } }
+
+    .islamic-header {
+      max-width: 440px;
+      margin: 0 auto 18px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      background: rgba(251, 247, 240, 0.86);
+      border: 1px solid rgba(200, 157, 70, 0.42);
+      cursor: pointer;
+      transition: transform 0.35s var(--ease-fluid), box-shadow 0.35s var(--ease-fluid), border-color 0.35s var(--ease-fluid);
+      user-select: none;
+    }
+    .islamic-header:hover { border-color: var(--gold); box-shadow: 0 8px 22px rgba(200, 157, 70, 0.24); transform: translateY(-2px); }
+    .arabic-calligraphy { font-family: 'Amiri', serif; font-size: 1.55rem; color: var(--maroon-card); line-height: 1.4; transition: opacity 0.32s var(--ease-fluid), color 0.35s var(--ease-fluid); }
+    .islamic-header.dua-active .arabic-calligraphy { color: #8c5d14; }
+    .arabic-meaning { font-family: 'Noto Sans Telugu', 'Cormorant Garamond', serif; font-style: italic; font-size: 0.9rem; color: var(--ink-muted); margin-top: 2px; transition: opacity 0.32s var(--ease-fluid); }
+    .tap-dua-hint { font-size: 0.64rem; letter-spacing: 0.8px; text-transform: uppercase; color: var(--gold); margin-top: 4px; transition: opacity 0.32s var(--ease-fluid); }
+
+    .islamic-star-divider { display: inline-flex; align-items: center; justify-content: center; gap: 12px; margin: 14px auto 4px; cursor: pointer; }
+    .geo-star { width: 28px; height: 28px; animation: slowSpin 26s linear infinite; transition: transform 0.45s var(--ease-fluid); will-change: transform; }
+    .islamic-star-divider:hover .geo-star { transform: scale(1.14); }
+    @keyframes slowSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .star-line { width: 64px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+
+    .arch-bg {
+      position: absolute;
+      top: 120px;
+      left: 50%;
+      transform: translate3d(-50%, 0, 0);
+      width: 100%;
+      max-width: 680px;
+      opacity: 0.16;
+      pointer-events: none;
+      z-index: 0;
+      will-change: transform;
+    }
+
+    .content-layer { position: relative; z-index: 2; }
+
+    .save-the-date { font-family: 'Noto Sans Telugu', 'Cinzel', serif; font-size: 0.85rem; font-weight: 600; letter-spacing: 2px; color: var(--maroon-card); text-transform: uppercase; margin-bottom: 22px; }
+
+    .envelope-box {
+      position: relative;
+      width: 310px;
+      height: 235px;
+      margin: 78px auto 26px;
+      cursor: pointer;
+      perspective: 1100px;
+      animation: envFloat 8s var(--ease-silk) infinite;
+      will-change: transform;
+    }
+    @keyframes envFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -3.5px; } }
+
+    .envelope-roses {
+      position: absolute;
+      top: -22px;
+      left: -36px;
+      width: 132px;
+      height: 172px;
+      z-index: 8;
+      pointer-events: none;
+      overflow: visible;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.25));
+      transition: transform 0.8s var(--ease-fluid);
+      will-change: transform;
+    }
+    .envelope-box:hover .envelope-roses, .envelope-box.open .envelope-roses { transform: translate(-6px, -5px) rotate(-3deg) scale(1.025); }
+
+    .env-back {
+      position: absolute;
+      left: 10px; bottom: 0;
+      width: 290px; height: 155px;
+      border-radius: 8px;
+      background: linear-gradient(170deg, #3a0709, #240406);
+      box-shadow: 0 16px 30px rgba(40, 5, 7, 0.38);
+      z-index: 1;
+    }
+    .env-front {
+      position: absolute;
+      left: 10px; bottom: 0;
+      width: 290px; height: 155px;
+      z-index: 3;
+      border-radius: 8px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .env-front svg { display: block; width: 100%; height: 100%; }
+
+    .flap {
+      position: absolute;
+      left: 10px; top: 80px;
+      width: 290px; height: 92px;
+      transform-origin: 50% 0;
+      transform-style: preserve-3d;
+      z-index: 5;
+      transition: transform 0.95s var(--ease-fluid) 0.65s, z-index 0s 1.15s;
+      will-change: transform;
+    }
+    .envelope-box.open .flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+      transition: transform 0.95s var(--ease-fluid) 0s, z-index 0s 0.45s;
+    }
+    .flap-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .flap-face::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+    }
+    .flap-front::before { background: linear-gradient(180deg, #701a1f 0%, #4b0c10 100%); }
+    .flap-back { transform: rotateX(180deg); }
+    .flap-back::before {
+      background:
+        repeating-linear-gradient(45deg, rgba(200, 157, 70, 0.08) 0 2px, transparent 2px 10px),
+        linear-gradient(0deg, #2b0507, #4a0d11);
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 50px;
+      left: calc(50% - 23px);
+      width: 46px;
+      height: 46px;
+      border-radius: 52% 48% 55% 45% / 48% 55% 45% 52%;
+      background: radial-gradient(circle at 35% 28%, #f6dd95, #c49530 55%, #8a621a 100%);
+      color: #5d3f0c;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 5px 10px rgba(0, 0, 0, 0.4);
+    }
+    .wax-seal::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border-radius: 50%;
+      border: 1px dashed rgba(90, 59, 9, 0.5);
+    }
+
+    .invite-insert {
+      position: absolute;
+      top: 86px;
+      left: 34px;
+      width: 242px;
+      height: 142px;
+      background: linear-gradient(160deg, #46362a, #33261c);
+      color: var(--cream-card);
+      border-radius: 6px;
+      padding: 16px 12px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28), inset 0 0 0 1px rgba(231, 200, 126, 0.45);
+      z-index: 2;
+      transition: transform 0.78s var(--ease-fluid) 0s;
+      will-change: transform;
+    }
+    .envelope-box.open .invite-insert {
+      transform: translate3d(0, -122px, 0);
+      transition: transform 1.15s var(--ease-fluid) 0.55s;
+    }
+    .invite-insert small { display: block; font-size: 0.56rem; letter-spacing: 0.6px; text-transform: uppercase; color: var(--gold-light); margin-bottom: 5px; }
+    .invite-insert strong { display: block; font-family: 'Noto Sans Telugu', 'Cormorant Garamond', serif; font-style: italic; font-size: 1.22rem; font-weight: 600; line-height: 1.25; }
+    .invite-insert span { display: block; font-family: 'Noto Sans Telugu', 'Cormorant Garamond', serif; font-size: 0.85rem; margin-top: 5px; color: var(--cream-bg); }
+
+    .hero-couple { font-family: 'Noto Sans Telugu', 'Cormorant Garamond', serif; font-size: 2.25rem; font-weight: 600; color: var(--maroon-card); line-height: 1.2; margin-top: 6px; }
+    .hero-couple .foil { --c1: #4d0d10; }
+    .hero-amp { display: block; font-style: italic; font-size: 1.35rem; color: #8f6b58; margin: 2px 0; }
+
+    .floral-spray { cursor: pointer; overflow: visible; transition: transform 0.8s var(--ease-fluid); will-change: transform; }
+    .floral-spray.bloomed { transform: scale(1.06) rotate(1.8deg); }
+
+    .sw { animation: swayK 7.2s var(--ease-silk) infinite; }
+    .rs { --a: 1.3deg; }
+    .lf { --a: 4.2deg; }
+    .bd { --a: 2.6deg; }
+    .gy { --a: 5.2deg; }
+    @keyframes swayK {
+      0%, 100% { transform: rotate(calc(var(--a) * -1)); }
+      50% { transform: rotate(var(--a)); }
+    }
+
+    .maroon-panel {
+      position: relative;
+      max-width: 500px;
+      margin: 34px auto 0;
+      background: linear-gradient(175deg, #5a1115 0%, #42090c 100%);
+      color: var(--cream-card);
+      border-radius: 14px;
+      padding: 32px 38px;
+      box-shadow: 0 18px 38px rgba(50, 8, 10, 0.28), inset 0 0 0 1px rgba(231, 200, 126, 0.22);
+    }
+
+    .roses-side-right {
+      position: absolute;
+      top: 18px;
+      right: -64px;
+      width: 112px;
+      height: 300px;
+      z-index: 4;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.28));
+      animation: floralFloat 8.2s var(--ease-silk) infinite;
+      will-change: transform;
+    }
+    .roses-side-left {
+      position: absolute;
+      bottom: 12px;
+      left: -64px;
+      width: 112px;
+      height: 255px;
+      z-index: 4;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.28));
+      animation: floralFloat 9s var(--ease-silk) infinite reverse;
+      will-change: transform;
+    }
+    @keyframes floralFloat {
+      0%, 100% { translate: 0 0; rotate: 0deg; }
+      50% { translate: 0 -3.5px; rotate: 1deg; }
+    }
+
+    .panel-content { position: relative; z-index: 2; }
+
+    .banner-bar { background: var(--cream-card); color: var(--maroon-card); font-family: 'Noto Sans Telugu', 'Cinzel', serif; font-size: 0.95rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; padding: 11px 16px; border-radius: 8px; margin-bottom: 22px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18); }
+
+    .parents-row { display: grid; grid-template-columns: 1fr 1px 1fr; gap: 14px; align-items: start; margin-bottom: 24px; text-align: center; }
+    .parents-rule { width: 1px; height: 100%; min-height: 95px; background: rgba(231, 200, 126, 0.35); }
+    .parent-group-label { font-family: 'Noto Sans Telugu', 'Cinzel', serif; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; color: var(--gold-light); margin-bottom: 10px; }
+    .parent-entry { margin-bottom: 12px; }
+    .parent-entry:last-child { margin-bottom: 0; }
+    .parent-entry strong { display: block; font-family: 'Noto Sans Telugu', 'Cinzel', serif; font-size: 0.72rem; letter-spacing: 0.4px; line-height: 1.45; color: var(--cream-card); }
+    .parent-entry span { display: block; font-family: 'Noto Sans Telugu', 'Cormorant Garamond', serif; font-style: italic; font-size: 0.82rem; line-height: 1.38; color: rgba(251, 247, 240, 0.84); margin-top: 2px; }
+
+    .announce-line { font-family: 'Noto Sans Telugu', 'Cinzel', serif; font-size: 0.76rem; font-weight: 500; letter-spacing: 0.8px; line-height: 1.7; text-transform: uppercase; color: var(--cream-card); margin-bottom: 22px; }
+
+    .person-block { margin: 4px 0; }
+    .person-name { font-family: 'Noto Sans Telugu', 'Cormorant Garamond', serif; font-size: 1.85rem; font-weight: 600; color: var(--cream-card); line-height: 1.25; }
+    .person-name .foil { --c1: #fbf7f0; }
+    .person-occupation { font-family: 'Noto Sans Telugu', 'Cormorant Garamond', serif; font-style: italic; font-size: 0.96rem; color: rgba(251, 247, 240, 0.92); margin-top: 4px; }
+    .person-role { font-size: 0.68rem; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; color: var(--gold-light); margin-top: 5px; }
+    .person-amp { font-family: 'Noto Sans Telugu', 'Cormorant Garamond', serif; font-style: italic; font-size: 1.3rem; color: var(--gold-light); margin: 12px 0; }
+
+    .islamic-interlude {
+      max-width: 460px;
+      margin: 28px auto 0;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: rgba(251, 247, 240, 0.78);
+      border: 1px solid rgba(200, 157, 70, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.35s var(--ease-fluid), box-shadow 0.35s var(--ease-fluid), border-color 0.35s var(--ease-fluid);
+    }
+    .islamic-interlude:hover { transform: translateY(-2px); border-color: var(--gold); box-shadow: 0 6px 18px rgba(200, 157, 70, 0.2); }
+    .interlude-text { font-family: 'Noto Sans Telugu', 'Cormorant Garamond', serif; font-style: italic; font-size: 0.92rem; color: var(--maroon-card); transition: opacity 0.32s var(--ease-fluid); }
+
+    .wedding-info-title { font-family: 'Noto Sans Telugu', 'Cinzel', serif; font-size: 1.05rem; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 8px; }
+    .reception-sub { font-family: 'Noto Sans Telugu', 'Cinzel', serif; font-size: 0.72rem; letter-spacing: 0.8px; text-transform: uppercase; color: rgba(251, 247, 240, 0.88); margin-bottom: 18px; }
+    .time-day { display: flex; justify-content: center; gap: 20px; font-family: 'Noto Sans Telugu', 'Cinzel', serif; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.8px; margin-bottom: 8px; }
+    .date-block { display: inline-flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+    .date-num { font-family: 'Montserrat', sans-serif; font-size: 2.5rem; font-weight: 300; line-height: 1; letter-spacing: 1px; }
+    .date-my { text-align: left; border-left: 1px solid rgba(251, 247, 240, 0.45); padding-left: 12px; font-family: 'Noto Sans Telugu', 'Cinzel', serif; font-size: 0.72rem; font-weight: 500; letter-spacing: 1px; line-height: 1.55; }
+
+    .countdown-heading { font-family: 'Noto Sans Telugu', 'Cormorant Garamond', serif; font-size: 0.96rem; color: rgba(251, 247, 240, 0.9); margin-bottom: 4px; }
+    .countdown-live { font-family: 'Noto Sans Telugu', 'Cormorant Garamond', serif; font-size: 1.08rem; color: var(--gold-light); margin-bottom: 20px; font-variant-numeric: tabular-nums; }
+
+    .calendar-card { background: var(--cream-card); color: var(--ink-maroon); border-radius: 10px; padding: 16px 14px 18px; max-width: 340px; margin: 0 auto 18px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2); }
+    .calendar-month { font-family: 'Noto Sans Telugu', 'Cormorant Garamond', serif; font-style: italic; font-size: 1.15rem; font-weight: 600; color: var(--maroon-card); margin-bottom: 10px; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; font-size: 0.72rem; }
+    .cal-dow { font-weight: 600; color: var(--maroon-card); padding-bottom: 4px; }
+    .cal-day { position: relative; height: 28px; display: flex; align-items: center; justify-content: center; border-radius: 50%; color: #3d2425; }
+    .cal-day.marked { background: radial-gradient(circle at 35% 30%, #7d1a20, #4d0d10); color: var(--cream-card); font-size: 0.78rem; box-shadow: 0 2px 8px rgba(77, 13, 16, 0.45); animation: heartBeat 2.8s var(--ease-silk) infinite; will-change: transform; }
+    .cal-day.marked::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid rgba(200, 157, 70, 0.8); animation: ripple 2.8s var(--ease-fluid) infinite; will-change: transform, opacity; }
+    @keyframes heartBeat { 0%, 100% { transform: scale(1); } 16% { transform: scale(1.13); } 32% { transform: scale(1); } 48% { transform: scale(1.08); } 64% { transform: scale(1); } }
+    @keyframes ripple { 0% { transform: scale(1); opacity: 0.85; } 100% { transform: scale(2.05); opacity: 0; } }
+
+    .btn-add-cal { display: inline-block; background: var(--cream-card); color: var(--maroon-card); border: none; border-radius: 8px; padding: 9px 20px; font-family: 'Noto Sans Telugu', 'Cormorant Garamond', serif; font-size: 0.96rem; font-weight: 600; text-decoration: none; cursor: pointer; transition: transform 0.32s var(--ease-fluid), box-shadow 0.32s var(--ease-fluid); will-change: transform; }
+    .btn-add-cal:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25); }
+
+    .venue-section {
+      position: relative;
+      max-width: 480px;
+      margin: 36px auto 0;
+      padding: 24px 20px;
+      background: linear-gradient(180deg, #fffdf9 0%, #f7efe0 100%);
+      border: 1.5px solid var(--gold);
+      border-radius: 14px;
+      box-shadow: 0 14px 32px rgba(77, 13, 16, 0.14), inset 0 0 0 4px rgba(200, 157, 70, 0.16);
+    }
+    .venue-badge { display: inline-block; background: var(--maroon-card); color: var(--gold-light); font-family: 'Noto Sans Telugu', 'Cinzel', serif; font-size: 0.64rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; padding: 4px 12px; border-radius: 999px; margin-bottom: 10px; }
+    .venue-label { font-family: 'Noto Sans Telugu', 'Cinzel', serif; font-size: 0.96rem; font-weight: 600; letter-spacing: 1px; color: var(--maroon-card); text-transform: uppercase; margin-bottom: 8px; }
+    .venue-name { font-family: 'Noto Sans Telugu', 'Cormorant Garamond', serif; font-style: italic; font-size: 1.22rem; font-weight: 600; color: var(--maroon-card); margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid rgba(200, 157, 70, 0.45); }
+    .blessing-line { font-family: 'Noto Sans Telugu', 'Cinzel', serif; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.6px; color: #5c4945; text-transform: uppercase; }
+
+    .autoscroll-pill {
+      position: fixed;
+      right: 16px;
+      bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+      z-index: 90;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(231, 200, 126, 0.55);
+      background: rgba(66, 9, 12, 0.88);
+      color: var(--cream-card);
+      font-family: 'Noto Sans Telugu', 'Cinzel', serif;
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 8px 22px rgba(25, 3, 5, 0.35);
+      opacity: 0;
+      visibility: hidden;
+      transform: translate3d(0, 12px, 0);
+      transition: opacity 0.45s var(--ease-fluid), transform 0.45s var(--ease-fluid), visibility 0.45s var(--ease-fluid), background 0.3s var(--ease-fluid);
+      will-change: transform, opacity;
+    }
+    .autoscroll-pill.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translate3d(0, 0, 0);
+    }
+    .autoscroll-pill.active .dot {
+      background: var(--gold-light);
+      box-shadow: 0 0 8px var(--gold-light);
+    }
+    .autoscroll-pill .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(251, 247, 240, 0.45);
+      transition: background 0.3s var(--ease-fluid), box-shadow 0.3s var(--ease-fluid);
+    }
+
+    @media (max-width: 640px) {
+      .cover-card { padding: 44px 20px 56px; }
+      .cover-inner { max-width: 245px; margin: 0 auto; }
+      .cover-rose-tl { width: 92px; height: 92px; top: -4px; left: -4px; }
+      .cover-rose-br { width: 84px; height: 84px; bottom: 4px; right: 4px; }
+      .invite-wrapper { padding: 28px 28px 92px; }
+      .maroon-panel { padding: 28px 26px; }
+      .roses-side-right { right: -34px; width: 72px; height: 225px; }
+      .roses-side-left { left: -34px; width: 72px; height: 205px; }
+      .envelope-roses { left: -24px; width: 104px; height: 138px; }
+      .lantern-left { left: 6px; width: 42px; }
+      .lantern-right { right: 6px; width: 42px; }
+      .islamic-side-filigree { width: 24px; opacity: 0.25; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+      #fx { display: none; }
+    }
+  </style>
+</head>
+<body class="locked">
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="gM0" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3a0609"/><stop offset=".45" stop-color="#7a1a21"/><stop offset="1" stop-color="#b9404a"/></linearGradient>
+      <linearGradient id="gM1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2e0507"/><stop offset=".5" stop-color="#651218"/><stop offset="1" stop-color="#9c2b34"/></linearGradient>
+      <linearGradient id="gM2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#240406"/><stop offset=".5" stop-color="#500e13"/><stop offset="1" stop-color="#7f1d25"/></linearGradient>
+      <linearGradient id="gC0" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#b99e76"/><stop offset=".45" stop-color="#eadcc2"/><stop offset="1" stop-color="#fffaf0"/></linearGradient>
+      <linearGradient id="gC1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#a88d66"/><stop offset=".5" stop-color="#e0cfb1"/><stop offset="1" stop-color="#f8efdd"/></linearGradient>
+      <linearGradient id="gC2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#957a54"/><stop offset=".5" stop-color="#cdb890"/><stop offset="1" stop-color="#eadbbf"/></linearGradient>
+      <linearGradient id="gLeaf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2f4730"/><stop offset=".5" stop-color="#5a7c54"/><stop offset="1" stop-color="#88a980"/></linearGradient>
+      <linearGradient id="gLeafG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8b6420"/><stop offset=".55" stop-color="#d1a850"/><stop offset="1" stop-color="#f3dc9a"/></linearGradient>
+      <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e2a6"/><stop offset=".5" stop-color="#c89d46"/><stop offset="1" stop-color="#8b6420"/></linearGradient>
+      <radialGradient id="gGlass" cx=".5" cy=".62" r=".7"><stop offset="0" stop-color="#fff6c4"/><stop offset=".45" stop-color="#f6bd55"/><stop offset="1" stop-color="#a8511b"/></radialGradient>
+      <radialGradient id="gHalo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd980" stop-opacity=".65"/><stop offset=".5" stop-color="#ffc060" stop-opacity=".22"/><stop offset="1" stop-color="#ffb040" stop-opacity="0"/></radialGradient>
+      <linearGradient id="gFlame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff8a1e"/><stop offset=".6" stop-color="#ffc24a"/><stop offset="1" stop-color="#fff0b0"/></linearGradient>
+      <linearGradient id="gEnvL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4c0b0f"/><stop offset="1" stop-color="#651419"/></linearGradient>
+      <linearGradient id="gEnvR" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#430a0d"/><stop offset="1" stop-color="#5a1217"/></linearGradient>
+      <linearGradient id="gEnvB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e181e"/><stop offset="1" stop-color="#3b080b"/></linearGradient>
+
+      <g id="rub-el-hizb">
+        <rect x="4" y="4" width="18" height="18" fill="none" stroke="#c89d46" stroke-width="1.3" />
+        <rect x="4" y="4" width="18" height="18" fill="none" stroke="#c89d46" stroke-width="1.3" transform="rotate(45 13 13)" />
+        <circle cx="13" cy="13" r="2.2" fill="#4d0d10" />
+      </g>
+      <g id="crescent-star">
+        <path d="M16 4 A10 10 0 1 0 16 22 A8 8 0 1 1 16 4 Z" fill="#c89d46" />
+        <polygon points="20,9 21.3,11.6 24.2,12 22.1,14 22.6,16.8 20,15.5 17.4,16.8 17.9,14 15.8,12 18.7,11.6" fill="#e7c87e" />
+      </g>
+    </defs>
+    <defs id="dynDefs"></defs>
+  </svg>
+
+  <canvas id="fx"></canvas>
+  <div id="grain"></div>
+
+  <!-- 1. Cover -->
+  <div id="cover-screen">
+    <div class="open-glow" id="openGlow"></div>
+    <div class="cover-card" id="coverCard">
+      <div class="cover-arabesque-frame"></div>
+      <svg class="cover-rose-tl" id="coverTL" viewBox="0 0 135 135"></svg>
+      <svg class="cover-rose-br" id="coverBR" viewBox="0 0 135 135"></svg>
+
+      <div class="cover-inner">
+        <div class="cover-bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</div>
+        <div class="cover-heart-circle">♥</div>
+        <div class="cover-names">
+          <span class="foil">అఫీజా</span>
+          <span class="cover-amp">&amp;</span>
+          <span class="foil">రెహాన్</span>
+        </div>
+        <div class="cover-flourish">❦</div>
+        <div class="cover-date">డిసెంబర్ 10, 2026</div>
+        <div class="cover-cordially">ఆత్మీయ ఆహ్వానం</div>
+        <button type="button" class="btn-open" id="openBtn">తెరవండి</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Invitation -->
+  <main class="invite-wrapper">
+    <svg class="islamic-side-filigree islamic-filigree-left" viewBox="0 0 44 540" fill="none">
+      <line x1="22" y1="0" x2="22" y2="540" stroke="#c89d46" stroke-width="1" stroke-dasharray="4 5" />
+      <use class="tw" style="animation-delay:-0.4s" href="#rub-el-hizb" x="9" y="55" />
+      <use class="tw" style="animation-delay:-1.6s" href="#crescent-star" x="7" y="185" />
+      <use class="tw" style="animation-delay:-2.8s" href="#rub-el-hizb" x="9" y="315" />
+      <use class="tw" style="animation-delay:-3.6s" href="#crescent-star" x="7" y="445" />
+    </svg>
+    <svg class="islamic-side-filigree islamic-filigree-right" viewBox="0 0 44 540" fill="none">
+      <line x1="22" y1="0" x2="22" y2="540" stroke="#c89d46" stroke-width="1" stroke-dasharray="4 5" />
+      <use class="tw" style="animation-delay:-1.2s" href="#rub-el-hizb" x="9" y="55" />
+      <use class="tw" style="animation-delay:-2.2s" href="#crescent-star" x="7" y="185" />
+      <use class="tw" style="animation-delay:-0.2s" href="#rub-el-hizb" x="9" y="315" />
+      <use class="tw" style="animation-delay:-3.1s" href="#crescent-star" x="7" y="445" />
+    </svg>
+
+    <svg class="lantern-wrap lantern-left" id="lanternLeft" viewBox="0 0 54 112" aria-label="దీపం"></svg>
+    <svg class="lantern-wrap lantern-right" id="lanternRight" viewBox="0 0 54 112" aria-label="దీపం"></svg>
+
+    <svg class="arch-bg" id="archBg" viewBox="0 0 600 400" fill="none" stroke="#8a796d" stroke-width="1.2">
+      <path d="M60 390 L60 180 Q60 70 150 70 Q240 70 240 180 L240 390" />
+      <path d="M220 390 L220 140 Q220 40 300 40 Q380 40 380 140 L380 390" />
+      <path d="M360 390 L360 180 Q360 70 450 70 Q540 70 540 180 L540 390" />
+      <path d="M120 180 Q150 135 180 180" stroke="#c89d46" stroke-width="0.9" />
+      <path d="M270 140 Q300 90 330 140" stroke="#c89d46" stroke-width="0.9" />
+      <path d="M420 180 Q450 135 480 180" stroke="#c89d46" stroke-width="0.9" />
+      <line x1="20" y1="390" x2="580" y2="390" />
+    </svg>
+
+    <div class="content-layer">
+      <div class="islamic-header" id="islamicDuaBox" role="button" tabindex="0" title="బిస్మిల్లాహ్ మరియు నికాహ్ దుఆ మధ్య మార్చడానికి తాకండి">
+        <div class="arabic-calligraphy" id="arabicText">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</div>
+        <div class="arabic-meaning" id="arabicTranslation">అనంత కరుణామయుడు, అపార కృపాశీలుడైన అల్లాహ్ పేరిట</div>
+        <div class="tap-dua-hint" id="duaHint">✦ నికాహ్ ఆశీర్వాద దుఆ కోసం తాకండి ✦</div>
+      </div>
+
+      <div class="save-the-date">తేదీని గుర్తుంచుకోండి</div>
+
+      <div class="envelope-box" id="envelopeBox" role="button" tabindex="0" aria-label="కవరు తెరవడానికి తాకండి">
+        <svg class="envelope-roses floral-spray" id="rosesEnv" viewBox="0 0 135 178"></svg>
+
+        <div class="env-back"></div>
+
+        <div class="invite-insert">
+          <small>మా కుటుంబాలతో కలిసి</small>
+          <strong>అఫీజా &amp; రెహాన్</strong>
+          <span>డిసెంబర్ 10, 2026</span>
+        </div>
+
+        <div class="env-front">
+          <svg viewBox="0 0 290 155" preserveAspectRatio="none" aria-hidden="true">
+            <polygon points="0,0 145,80 0,155" fill="url(#gEnvL)" />
+            <polygon points="290,0 145,80 290,155" fill="url(#gEnvR)" />
+            <polygon points="0,155 145,80 290,155" fill="url(#gEnvB)" />
+            <polyline points="0,0 145,80 290,0" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+            <polyline points="0,155 145,80 290,155" fill="none" stroke="rgba(255,225,200,0.16)" stroke-width="1" />
+          </svg>
+        </div>
+
+        <div class="flap">
+          <div class="flap-face flap-front"><div class="wax-seal">♥</div></div>
+          <div class="flap-face flap-back"></div>
+        </div>
+      </div>
+
+      <div class="hero-couple">
+        <span class="foil">అఫీజా</span>
+        <span class="hero-amp">&amp;</span>
+        <span class="foil">రెహాన్</span>
+      </div>
+
+      <div class="islamic-star-divider" id="starDivider" title="మృదువైన నాదం కోసం తాకండి">
+        <span class="star-line"></span>
+        <svg class="geo-star" viewBox="0 0 26 26"><use href="#rub-el-hizb" /></svg>
+        <span class="star-line"></span>
+      </div>
+
+      <section class="maroon-panel reveal-on-scroll">
+        <svg class="roses-side-right floral-spray" id="rosesRight" viewBox="0 0 120 305" title="గులాబీలు వికసించడానికి తాకండి"></svg>
+
+        <div class="panel-content">
+          <div class="banner-bar">వివాహ వేడుక</div>
+
+          <div class="parents-row">
+            <div>
+              <div class="parent-group-label">వధువు తల్లిదండ్రులు</div>
+              <div class="parent-entry">
+                <strong>షేక్ కరీముల్లా</strong>
+                <span>అసిస్టెంట్ టెక్నీషియన్, కింగ్‌డమ్ ఆస్ఫాల్ట్ డబ్ల్యూ.ఎల్.ఎల్, బహ్రెయిన్ రాజ్యం</span>
+              </div>
+              <div class="parent-entry">
+                <strong>షేక్ షకీలా</strong>
+                <span>హిందీ బీ.ఎడ్ ఉపాధ్యాయురాలు, హైదరాబాద్</span>
+              </div>
+            </div>
+
+            <div class="parents-rule"></div>
+
+            <div>
+              <div class="parent-group-label">వరుడి తల్లిదండ్రులు</div>
+              <div class="parent-entry">
+                <strong>[కీర్తిశేషులు] మొహమ్మద్ ఆసిఫ్ పాషా</strong>
+                <span>రిటైర్డ్ ఇండియన్ ఎయిర్ ఫోర్స్, హైదరాబాద్</span>
+              </div>
+              <div class="parent-entry">
+                <strong>రెజ్వానా బేగం</strong>
+                <span>ఉపాధ్యాయురాలు, వ్యాపారవేత్త, ప్రస్తుతం గృహిణి, హైదరాబాద్</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="announce-line">మా పిల్లల వివాహాన్ని మేము<br />ఆనందంగా ప్రకటిస్తున్నాము</p>
+
+          <div class="person-block">
+            <div class="person-name"><span class="foil">అఫీజా యాసిన్ షేక్</span></div>
+            <div class="person-occupation">రీసెర్చ్ అసోసియేట్, సెయింట్ లూయిస్, మిస్సోరి</div>
+            <div class="person-role">వధువు</div>
+          </div>
+
+          <div class="person-amp">&amp;</div>
+
+          <div class="person-block">
+            <div class="person-name"><span class="foil">మొహమ్మద్ అబ్దుల్ రెహాన్ పాషా</span></div>
+            <div class="person-occupation">సాఫ్ట్‌వేర్ ఇంజనీర్, కార్సన్, కాలిఫోర్నియా</div>
+            <div class="person-role">వరుడు</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="islamic-interlude reveal-on-scroll" id="blessingStrip" role="button" tabindex="0" title="హృదయపూర్వక ఆశీర్వాదం కోసం తాకండి">
+        <svg width="24" height="24" viewBox="0 0 26 26"><use href="#crescent-star" /></svg>
+        <span class="interlude-text" id="blessingStripText">“మరియు ఆయన మీ మధ్య ప్రేమను, దయను నెలకొల్పాడు.” — సూరా అర్-రూమ్ (30:21)</span>
+      </div>
+
+      <section class="maroon-panel reveal-on-scroll">
+        <svg class="roses-side-left floral-spray" id="rosesLeft" viewBox="0 0 120 265" title="గులాబీలు వికసించడానికి తాకండి"></svg>
+
+        <div class="panel-content">
+          <h2 class="wedding-info-title">వివాహ వివరాలు</h2>
+          <p class="reception-sub">వివాహ వేడుక జరిగే సమయం మరియు స్థలం</p>
+
+          <div class="time-day">
+            <span>ఉదయం 10:00</span>
+            <span>గురువారం</span>
+          </div>
+
+          <div class="date-block">
+            <div class="date-num">10</div>
+            <div class="date-my">డిసెంబర్<br />2026</div>
+          </div>
+
+          <div class="countdown-heading">కౌంట్‌డౌన్</div>
+          <div class="countdown-live" id="countdownText">కౌంట్‌డౌన్ లోడ్ అవుతోంది...</div>
+
+          <div class="calendar-card">
+            <div class="calendar-month">డిసెంబర్ 2026</div>
+            <div class="cal-grid" id="calendarGrid"></div>
+          </div>
+
+          <a class="btn-add-cal" id="addToCalLink" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding+of+Afiza+%26+Rehan&dates=20261210T100000/20261210T130000&details=Wedding+of+Afiza+%26+Rehan&location=Islamic+Centre+of+South+Bay+at+Lomita" target="_blank" rel="noopener">
+            క్యాలెండర్‌లో చేర్చండి
+          </a>
+        </div>
+      </section>
+
+      <section class="venue-section reveal-on-scroll">
+        <div class="venue-badge">✦ వేదిక ✦</div>
+        <div class="venue-label">వివాహ వేదిక</div>
+        <div class="venue-name">ఇస్లామిక్ సెంటర్ ఆఫ్ సౌత్ బే, లోమిటా</div>
+        <div class="blessing-line">మీ ఆగమనమే మాకు లభించే అతి గొప్ప ఆశీర్వాదం</div>
+      </section>
+    </div>
+  </main>
+
+  <button type="button" class="autoscroll-pill active" id="autoScrollBtn" aria-pressed="true" title="స్వయంచాలక స్క్రోల్‌ను ఆపండి లేదా కొనసాగించండి">
+    <span class="dot"></span>
+    <span id="autoScrollLabel">ఆటో స్క్రోల్</span>
+  </button>
+
+  <script>
+  (function () {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isMobile = window.innerWidth < 640 || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    const $ = (id) => document.getElementById(id);
+    const f = (n) => +n.toFixed(2);
+    const SILK = 'cubic-bezier(0.22, 1, 0.36, 1)';
+
+    /* ============================================================
+       1. PROCEDURAL ROSES, LEAVES, BUDS
+       ============================================================ */
+    function rng(seed) {
+      return function () {
+        seed |= 0; seed = (seed + 0x6D2B79F5) | 0;
+        let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function petal(L, W, a, fill, ox, oy, e) {
+      const body = `M0 0C${f(-W*.95)} ${f(-L*.12)} ${f(-W*1.15)} ${f(-L*.82)} ${f(-W*.38)} ${f(-L)}C${f(-W*.12)} ${f(-L*1.06)} ${f(W*.12)} ${f(-L*1.06)} ${f(W*.38)} ${f(-L)}C${f(W*1.15)} ${f(-L*.82)} ${f(W*.95)} ${f(-L*.12)} 0 0Z`;
+      const rim  = `M${f(-W*.38)} ${f(-L)}C${f(-W*.12)} ${f(-L*1.06)} ${f(W*.12)} ${f(-L*1.06)} ${f(W*.38)} ${f(-L)}`;
+      const vein = `M0 ${f(-L*.1)}C${f(-W*.22)} ${f(-L*.4)} ${f(-W*.2)} ${f(-L*.7)} 0 ${f(-L*.9)}`;
+      return `<g transform="translate(${f(ox)} ${f(oy)}) rotate(${f(a)})">` +
+        `<path d="${body}" fill="url(#${fill})" stroke="${e.dark}" stroke-width=".35"/>` +
+        `<path d="${vein}" fill="none" stroke="${e.dark}" stroke-width=".4" opacity=".3"/>` +
+        `<path d="${rim}" fill="none" stroke="${e.light}" stroke-width=".9" stroke-linecap="round" opacity=".5"/></g>`;
+    }
+
+    function makeRose(id, p, seed) {
+      const r = rng(seed), R = 18;
+      let s = `<ellipse cx="0" cy="2" rx="${R*1.02}" ry="${R*.98}" fill="${p.shadow}" opacity=".5"/>`;
+      const layers = [
+        { n: 7, L: R,     W: R*.58, g: p.g[0], ro: 0,      tilt: 0 },
+        { n: 6, L: R*.8,  W: R*.5,  g: p.g[1], ro: R*.08,  tilt: 14 },
+        { n: 5, L: R*.62, W: R*.42, g: p.g[1], ro: R*.12,  tilt: 28 },
+        { n: 4, L: R*.44, W: R*.34, g: p.g[2], ro: R*.1,   tilt: 40 },
+        { n: 3, L: R*.28, W: R*.24, g: p.g[2], ro: R*.06,  tilt: 55 }
+      ];
+      layers.forEach((ly, li) => {
+        if (li === 2) s += `<circle r="${R*.58}" fill="${p.shadow}" opacity=".28"/>`;
+        const off = r() * 360;
+        for (let i = 0; i < ly.n; i++) {
+          const a = off + i * 360 / ly.n + (r() - .5) * 18;
+          const k = .92 + r() * .16;
+          const rad = a * Math.PI / 180;
+          s += petal(ly.L * k, ly.W * k, a + ly.tilt, ly.g, ly.ro * Math.sin(rad), -ly.ro * Math.cos(rad), p.edge);
+        }
+      });
+      s += `<path d="M-2 -1C-2 -4 3 -4 3 -1C3 2 -1 3 -2.5 1" fill="none" stroke="${p.edge.dark}" stroke-width=".7" opacity=".7"/>`;
+      s += `<ellipse cx="${f(-R*.3)}" cy="${f(-R*.38)}" rx="${f(R*.22)}" ry="${f(R*.1)}" fill="#fff" opacity=".17" transform="rotate(-35 ${f(-R*.3)} ${f(-R*.38)})"/>`;
+      if (seed % 2 === 0) {
+        s += `<circle cx="${f(R*.34)}" cy="${f(-R*.3)}" r="1.7" fill="rgba(255,255,255,.28)" stroke="#fff" stroke-opacity=".65" stroke-width=".3"/><circle cx="${f(R*.3)}" cy="${f(-R*.34)}" r=".55" fill="#fff"/>`;
+      }
+      return `<g id="${id}">${s}</g>`;
+    }
+
+    const MAROON = { g: ['gM0','gM1','gM2'], edge: { dark: '#2a0406', light: '#e58a92' }, shadow: '#1c0204' };
+    const CREAM  = { g: ['gC0','gC1','gC2'], edge: { dark: '#9c8260', light: '#ffffff' }, shadow: '#8a7350' };
+
+    const leafShape = (g) =>
+      `<path d="M0 0C6 -9 18 -9 28 0C18 9 6 9 0 0Z" fill="url(#${g})" stroke="rgba(20,40,20,.35)" stroke-width=".3"/>` +
+      `<path d="M0 0C6 -9 18 -9 28 0Z" fill="#fff" opacity=".13"/>` +
+      `<path d="M1 0L26 0" stroke="rgba(255,255,255,.4)" stroke-width=".5"/>` +
+      `<path d="M7 0L12 -4M13 0L18 -4.5M19 0L23 -3M7 0L12 4M13 0L18 4.5M19 0L23 3" stroke="rgba(255,255,255,.22)" stroke-width=".4" fill="none"/>`;
+
+    const budShape = (g1, g0) =>
+      `<path d="M0 0C-6 -3 -6 -12 0 -17C6 -12 6 -3 0 0Z" fill="url(#${g1})"/>` +
+      `<path d="M0 0C-2 -5 -2 -12 0 -17C2 -12 2 -5 0 0Z" fill="url(#${g0})" opacity=".85"/>` +
+      `<path d="M0 1C-7 -1 -8 -7 -5 -9C-4 -5 -2 -3 0 1Z" fill="url(#gLeaf)"/>` +
+      `<path d="M0 1C7 -1 8 -7 5 -9C4 -5 2 -3 0 1Z" fill="url(#gLeaf)"/>`;
+
+    const gypShape =
+      `<g stroke="#6f9168" stroke-width=".55" fill="none"><path d="M0 0L-6 -8M0 0L5 -9M0 0L0 -12M-6 -8L-9 -12M5 -9L9 -13M0 -12L-3 -16M0 -12L3 -16"/></g>` +
+      [[-9,-12],[9,-13],[-3,-16],[3,-16],[-6,-8],[5,-9],[0,-12]].map(([x,y]) =>
+        `<circle cx="${x}" cy="${y}" r="1.7" fill="#fffdf6" stroke="#e8dcc2" stroke-width=".25"/><circle cx="${x}" cy="${y}" r=".4" fill="#d9b86a"/>`).join('');
+
+    $('dynDefs').innerHTML =
+      makeRose('rose-m1', MAROON, 3) + makeRose('rose-m2', MAROON, 8) + makeRose('rose-m3', MAROON, 15) +
+      makeRose('rose-c1', CREAM, 4) + makeRose('rose-c2', CREAM, 9) + makeRose('rose-c3', CREAM, 22) +
+      `<g id="leaf">${leafShape('gLeaf')}</g><g id="leafg">${leafShape('gLeafG')}</g>` +
+      `<g id="bud-m">${budShape('gM1','gM0')}</g><g id="bud-c">${budShape('gC1','gC0')}</g>` +
+      `<g id="gyp">${gypShape}</g>`;
+
+    const rn = () => (-Math.random() * 7).toFixed(2) + 's';
+    const rd = () => (6.0 + Math.random() * 3.5).toFixed(2) + 's';
+    const item = (id, x, y, r, s, cls) =>
+      `<g transform="translate(${x} ${y}) rotate(${r || 0}) scale(${s || 1})"><use href="#${id}" class="sw ${cls}" style="animation-delay:${rn()};animation-duration:${rd()}"/></g>`;
+    const rose = (id, x, y, s, r) => item(id, x, y, r, s, 'rs');
+    const leaf = (id, x, y, r, s) => item(id, x, y, r, s, 'lf');
+    const bud  = (id, x, y, r, s) => item(id, x, y, r, s, 'bd');
+    const gyp  = (x, y, r, s) => item('gyp', x, y, r, s, 'gy');
+    const stem = (d, w) => {
+      w = w || 2.2;
+      return `<path d="${d}" fill="none" stroke="#3f5a3b" stroke-width="${w}" stroke-linecap="round"/>` +
+             `<path d="${d}" fill="none" stroke="#7d9c76" stroke-width="${f(w*.3)}" stroke-linecap="round" opacity=".55" transform="translate(-.6 -.6)"/>`;
+    };
+
+    const coverSpray =
+      stem('M14 96 Q38 62 86 18') +
+      gyp(52, 66, -35, 1) + gyp(78, 30, 20, 1) +
+      leaf('leaf', 22, 84, -52, 1) + leaf('leafg', 48, 56, -38, 1) + leaf('leaf', 72, 30, -24, 1) + leaf('leaf', 40, 74, 20, .9) +
+      bud('bud-c', 90, 14, 38, 1) +
+      rose('rose-m1', 34, 38, 1, 0) + rose('rose-c1', 62, 24, .86, 10) + rose('rose-c2', 24, 66, .86, -8);
+    $('coverTL').innerHTML = coverSpray;
+    $('coverBR').innerHTML = coverSpray;
+
+    $('rosesEnv').innerHTML =
+      stem('M56 158 Q52 88 66 20') + stem('M62 110 Q82 88 94 64', 1.6) +
+      gyp(88, 90, 30, 1) + gyp(40, 100, -30, 1) +
+      leaf('leaf', 34, 124, -135, 1) + leaf('leafg', 78, 106, -25, 1) + leaf('leaf', 38, 76, -145, 1) + leaf('leafg', 84, 54, -20, 1) +
+      bud('bud-m', 98, 58, 30, 1) +
+      rose('rose-c1', 66, 42, .86, 6) + rose('rose-m1', 48, 76, 1, -6) + rose('rose-c2', 74, 104, .86, 8) + rose('rose-m2', 54, 132, 1, 0);
+
+    $('rosesRight').innerHTML =
+      stem('M58 10 Q74 125 60 265') + stem('M64 82 Q88 68 98 54', 1.5) + stem('M62 162 Q88 150 98 136', 1.5) +
+      gyp(100, 134, 40, 1) + gyp(34, 200, -35, 1) + gyp(98, 50, 30, 1) +
+      leaf('leaf', 34, 44, -140, 1) + leaf('leafg', 86, 58, -25, 1) + leaf('leaf', 30, 114, -150, 1) + leaf('leaf', 88, 146, -20, 1) + leaf('leafg', 36, 192, -135, 1) + leaf('leaf', 84, 228, -30, 1) +
+      bud('bud-m', 100, 52, 40, .9) + bud('bud-c', 102, 134, 38, .9) +
+      rose('rose-m1', 62, 34, 1, 0) + rose('rose-c1', 44, 70, .86, -8) + rose('rose-c2', 80, 88, .86, 10) +
+      rose('rose-m2', 62, 122, 1, 4) + rose('rose-c3', 46, 156, .86, -6) + rose('rose-m3', 64, 188, 1, 0) + rose('rose-c1', 76, 222, .86, 8);
+
+    $('rosesLeft').innerHTML =
+      stem('M62 18 Q48 112 62 230') + stem('M56 96 Q32 82 22 68', 1.5) +
+      gyp(20, 66, -35, 1) + gyp(86, 190, 30, 1) +
+      leaf('leaf', 40, 44, -145, 1) + leaf('leafg', 86, 68, -20, 1) + leaf('leaf', 36, 118, -140, 1) + leaf('leaf', 84, 154, -25, 1) +
+      bud('bud-c', 62, 14, -8, 1) + bud('bud-m', 22, 64, -38, .9) +
+      rose('rose-c2', 72, 48, .86, 6) + rose('rose-m1', 58, 84, 1, -4) + rose('rose-c3', 44, 120, .86, -8) +
+      rose('rose-m2', 64, 152, 1, 6) + rose('rose-c1', 52, 188, .86, 0) + bud('bud-m', 64, 232, 175, 1);
+
+    /* ============================================================
+       2. FANOOS LANTERNS
+       ============================================================ */
+    function lanternMarkup() {
+      return `
+        <circle class="halo" cx="27" cy="70" r="40" fill="url(#gHalo)"/>
+        <line x1="27" y1="0" x2="27" y2="30" stroke="#c89d46" stroke-width="1.7" stroke-dasharray="3 1.4"/>
+        <circle cx="27" cy="32" r="3" fill="none" stroke="url(#gGold)" stroke-width="1.5"/>
+        <path d="M27 35 C27 40 20 42 17 48 L37 48 C34 42 27 40 27 35Z" fill="url(#gGold)" stroke="#8b6420" stroke-width=".5"/>
+        <rect x="14.5" y="48" width="25" height="3.4" rx="1.6" fill="url(#gGold)" stroke="#8b6420" stroke-width=".4"/>
+        <path d="M16 51.4 L38 51.4 L35.2 86 L18.8 86Z" fill="#3a0b0e" stroke="url(#gGold)" stroke-width="1.1"/>
+        <path class="glow" d="M19.4 53.4 L34.6 53.4 L32.4 83.6 L21.6 83.6Z" fill="url(#gGlass)"/>
+        <path d="M24.2 53.4 L23.4 83.6 M29.8 53.4 L30.6 83.6" stroke="#c89d46" stroke-width=".9" opacity=".9"/>
+        <path d="M20.2 68 L33.8 68" stroke="#c89d46" stroke-width=".8"/>
+        <path d="M27 63.4 L28.6 67 L32.2 68 L28.6 69 L27 72.6 L25.4 69 L21.8 68 L25.4 67Z" fill="#3a0b0e" opacity=".55"/>
+        <path class="flame" d="M27 61.5 C30.4 66.5 31.4 70 27 75 C22.6 70 23.6 66.5 27 61.5Z" fill="url(#gFlame)"/>
+        <path class="flame" d="M27 66 C28.8 69 28.8 71.4 27 73.8 C25.2 71.4 25.2 69 27 66Z" fill="#fffbe6"/>
+        <path d="M17.5 86 L36.5 86 L32.4 94 L21.6 94Z" fill="url(#gGold)" stroke="#8b6420" stroke-width=".4"/>
+        <line x1="27" y1="94" x2="27" y2="100" stroke="#c89d46" stroke-width="1.2"/>
+        <circle cx="27" cy="102.6" r="2.6" fill="url(#gGold)" stroke="#8b6420" stroke-width=".4"/>
+        <path d="M27 105 L24.6 111 M27 105 L27 111.4 M27 105 L29.4 111" stroke="#c89d46" stroke-width=".7" stroke-linecap="round"/>`;
+    }
+    $('lanternLeft').innerHTML = lanternMarkup();
+    $('lanternRight').innerHTML = lanternMarkup();
+
+    /* ============================================================
+       3. PAPER GRAIN
+       ============================================================ */
+    (function () {
+      const g = $('grain'), c = document.createElement('canvas');
+      c.width = 200; c.height = 200;
+      const x = c.getContext('2d'), img = x.createImageData(200, 200);
+      for (let i = 0; i < img.data.length; i += 4) {
+        const a = Math.random();
+        img.data[i] = 90; img.data[i + 1] = 60; img.data[i + 2] = 40;
+        img.data[i + 3] = a > 0.58 ? Math.floor((a - 0.58) * 55) : 0;
+      }
+      x.putImageData(img, 0, 0);
+      try { g.style.backgroundImage = 'url(' + c.toDataURL('image/png') + ')'; g.style.backgroundSize = '200px 200px'; } catch (_) {}
+    })();
+
+    /* ============================================================
+       4. MINIMALIST SOUND ENGINE
+       ============================================================ */
+    let AC = null, master = null;
+    function audio() {
+      if (AC) { if (AC.state === 'suspended') AC.resume().catch(() => {}); return AC; }
+      const C = window.AudioContext || window.webkitAudioContext;
+      if (!C) return null;
+      try {
+        AC = new C();
+        master = AC.createGain();
+        master.gain.value = isMobile ? 0.68 : 0.78;
+        master.connect(AC.destination);
+      } catch (_) { AC = null; }
+      return AC;
+    }
+
+    function softNote(freq, t0, vol, dur) {
+      const o = AC.createOscillator();
+      const g = AC.createGain();
+      o.type = 'sine';
+      o.frequency.value = freq;
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.linearRampToValueAtTime(vol, t0 + 0.025);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + (dur || 1.6));
+      o.connect(g);
+      g.connect(master);
+      o.start(t0);
+      o.stop(t0 + (dur || 1.65));
+    }
+
+    function openingSound() {
+      try {
+        if (!audio()) return;
+        const t = AC.currentTime + 0.03;
+        const sub = AC.createOscillator(), sg = AC.createGain();
+        sub.type = 'sine';
+        sub.frequency.setValueAtTime(110, t);
+        sub.frequency.exponentialRampToValueAtTime(73.42, t + 0.7);
+        sg.gain.setValueAtTime(0.0001, t);
+        sg.gain.linearRampToValueAtTime(0.08, t + 0.08);
+        sg.gain.exponentialRampToValueAtTime(0.0001, t + 1.1);
+        sub.connect(sg); sg.connect(master);
+        sub.start(t); sub.stop(t + 1.15);
+
+        [293.66, 440.0, 587.33, 739.99].forEach((fr, i) => {
+          softNote(fr, t + 0.14 + i * 0.16, 0.055 - i * 0.008, 2.2 - i * 0.25);
+        });
+      } catch (_) {}
+    }
+
+    function chime(soft) {
+      try {
+        if (!audio()) return;
+        const t = AC.currentTime + 0.02;
+        const v = soft ? 0.035 : 0.05;
+        [587.33, 739.99, 880.0].forEach((fr, i) => softNote(fr, t + i * 0.14, v, 1.5));
+      } catch (_) {}
+    }
+
+    function ping(freq) {
+      try {
+        if (!audio()) return;
+        softNote(freq || 783.99, AC.currentTime + 0.01, 0.04, 1.1);
+      } catch (_) {}
+    }
+
+    function swish() {
+      try {
+        if (!audio()) return;
+        const n = Math.floor(AC.sampleRate * 0.28);
+        const b = AC.createBuffer(1, n, AC.sampleRate);
+        const d = b.getChannelData(0);
+        for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / n);
+        const s = AC.createBufferSource(); s.buffer = b;
+        const lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1400;
+        const g = AC.createGain(); g.gain.value = 0.055;
+        s.connect(lp); lp.connect(g); g.connect(master);
+        s.start();
+      } catch (_) {}
+    }
+
+    window.addEventListener('pointerdown', () => { try { audio(); } catch (_) {} }, { once: true, passive: true });
+
+    /* ============================================================
+       5. FLUID PARTICLES (BEFORE & AFTER OPENING)
+       ============================================================ */
+    const fx = $('fx'), ctx = fx.getContext('2d');
+    let W = 0, H = 0;
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth; H = window.innerHeight;
+      fx.width = W * dpr; fx.height = H * dpr;
+      fx.style.width = W + 'px'; fx.style.height = H + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    const PAL = [
+      ['#35050a', '#86202a', '#c8505a'], ['#4d0d10', '#9c2830', '#dc7077'],
+      ['#b69c76', '#eadcc2', '#fffaf0'], ['#c9ae84', '#f3e7d0', '#fffdf8']
+    ];
+    const sprites = PAL.map((p) => {
+      const c = document.createElement('canvas'); c.width = 64; c.height = 80;
+      const x = c.getContext('2d');
+      const g = x.createLinearGradient(0, 76, 0, 4);
+      g.addColorStop(0, p[0]); g.addColorStop(.5, p[1]); g.addColorStop(1, p[2]);
+      x.fillStyle = g; x.beginPath(); x.moveTo(32, 76);
+      x.bezierCurveTo(4, 64, -2, 26, 20, 6); x.bezierCurveTo(27, 0, 37, 0, 44, 6); x.bezierCurveTo(66, 26, 60, 64, 32, 76);
+      x.closePath(); x.fill();
+      x.strokeStyle = 'rgba(255,255,255,.28)'; x.lineWidth = 1.6; x.beginPath(); x.moveTo(20, 8); x.bezierCurveTo(27, 1, 37, 1, 44, 8); x.stroke();
+      x.strokeStyle = 'rgba(0,0,0,.18)'; x.lineWidth = 1; x.beginPath(); x.moveTo(32, 72); x.quadraticCurveTo(30, 40, 32, 14); x.stroke();
+      return c;
+    });
+    const dustSprite = (function () {
+      const c = document.createElement('canvas'); c.width = c.height = 28;
+      const x = c.getContext('2d');
+      const g = x.createRadialGradient(14, 14, 0, 14, 14, 14);
+      g.addColorStop(0, 'rgba(255,240,170,1)'); g.addColorStop(.3, 'rgba(235,190,90,.7)'); g.addColorStop(1, 'rgba(210,160,60,0)');
+      x.fillStyle = g; x.fillRect(0, 0, 28, 28);
+      return c;
+    })();
+
+    const petals = [], dust = [];
+    const AMB_PETALS = reduce ? 0 : (isMobile ? 10 : 14);
+    const AMB_DUST = reduce ? 0 : (isMobile ? 16 : 28);
+    const rand = (a, b) => a + Math.random() * (b - a);
+
+    function newPetal(x, y, amb) {
+      const sz = rand(15, 25);
+      const term = amb ? rand(26, 40) : rand(34, 52);
+      return {
+        x, y,
+        vx: rand(-8, 8),
+        vy: amb ? term * rand(0.75, 1.0) : rand(24, 44),
+        rot: rand(0, 6.28),
+        vr: rand(-0.85, 0.85),
+        flip: rand(0, 6.28),
+        vf: rand(1.05, 2.05),
+        sz,
+        spr: sprites[(Math.random() * sprites.length) | 0],
+        ph: rand(0, 6.28),
+        swayFreq: rand(0.45, 0.72),
+        swayAmp: amb ? rand(18, 30) : rand(14, 24),
+        term,
+        amb: !!amb,
+        wind: true,
+        a: amb ? 0.92 : 1
+      };
+    }
+    for (let i = 0; i < AMB_PETALS; i++) petals.push(newPetal(rand(0, W), rand(-H * 0.25, H), true));
+    for (let i = 0; i < AMB_DUST; i++) dust.push({ x: rand(0, W), y: rand(0, H), vx: rand(-4, 4), vy: rand(-11, -4), r: rand(5, 11), ph: rand(0, 6.28), life: 1e9, amb: true, tw: rand(1.1, 2.4) });
+
+    function petalBurst(x, y, n, spread) {
+      if (reduce) return;
+      for (let i = 0; i < n; i++) {
+        const p = newPetal(x + rand(-12, 12), y + rand(-12, 12), false);
+        p.vx = rand(-1, 1) * (spread || 210);
+        p.vy = -rand(95, 260);
+        p.vr = rand(-2.6, 2.6);
+        p.vf = rand(1.4, 2.6);
+        petals.push(p);
+      }
+      if (petals.length > 140) petals.splice(0, petals.length - 140);
+    }
+    function sparks(x, y, n) {
+      if (reduce) return;
+      for (let i = 0; i < n; i++) {
+        const a = rand(0, 6.28), s = rand(24, 115);
+        dust.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 22, r: rand(5, 11), ph: 0, life: rand(.9, 1.7), max: 1.7, amb: false, tw: 0, g: 55 });
+      }
+      if (dust.length > 220) dust.splice(0, dust.length - 220);
+    }
+    function centerOf(el) { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }
+
+    let last = performance.now(), T = 0;
+    function frame(now) {
+      const rawDt = (now - last) / 1000;
+      last = now;
+      const dt = Math.min(0.033, Math.max(0.001, rawDt));
+      T += dt;
+      ctx.clearRect(0, 0, W, H);
+
+      for (let i = petals.length - 1; i >= 0; i--) {
+        const p = petals[i];
+        const dampVy = 1 - Math.exp(-2.4 * dt);
+        const dampVx = 1 - Math.exp(-1.5 * dt);
+        p.vy += (p.term - p.vy) * dampVy;
+        p.vx -= p.vx * dampVx;
+
+        const targetVr = Math.cos(T * p.swayFreq + p.ph) * 0.72;
+        p.vr += (targetVr - p.vr) * (1 - Math.exp(-2.2 * dt));
+
+        const wind = p.wind
+          ? Math.sin(T * p.swayFreq + p.ph) * p.swayAmp + Math.sin(T * 1.35 + p.ph * 1.7) * 6.5
+          : 0;
+
+        p.x += (p.vx + wind) * dt;
+        p.y += p.vy * dt;
+        p.rot += p.vr * dt;
+        p.flip += p.vf * dt;
+
+        if (p.y > H + 44 || p.x < -64 || p.x > W + 64) {
+          if (p.amb) {
+            p.y = rand(-90, -24);
+            p.x = rand(-20, W + 20);
+            p.vy = p.term * rand(0.85, 1.0);
+            p.vx = rand(-6, 6);
+            p.ph = rand(0, 6.28);
+          } else {
+            petals.splice(i, 1);
+            continue;
+          }
+        }
+        const sx = Math.max(0.2, Math.abs(Math.cos(p.flip)));
+        const w = p.sz, h = p.sz * 1.25;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.scale(sx, 1);
+        ctx.globalAlpha = p.a * (0.76 + 0.24 * sx);
+        ctx.drawImage(p.spr, -w / 2, -h / 2, w, h);
+        ctx.restore();
+      }
+
+      for (let i = dust.length - 1; i >= 0; i--) {
+        const d = dust[i];
+        if (d.amb) {
+          d.x += (d.vx + Math.sin(T * 0.55 + d.ph) * 5.5) * dt;
+          d.y += d.vy * dt;
+          if (d.y < -20) { d.y = H + 20; d.x = rand(0, W); }
+          if (d.x < -20) d.x = W + 20; if (d.x > W + 20) d.x = -20;
+          ctx.globalAlpha = 0.18 + 0.48 * Math.pow(0.5 + 0.5 * Math.sin(T * d.tw + d.ph), 2);
+        } else {
+          d.life -= dt;
+          if (d.life <= 0) { dust.splice(i, 1); continue; }
+          d.vy += (d.g || 0) * dt;
+          d.vx -= d.vx * (1 - Math.exp(-1.6 * dt));
+          d.vy -= d.vy * (1 - Math.exp(-0.7 * dt));
+          d.x += d.vx * dt;
+          d.y += d.vy * dt;
+          ctx.globalAlpha = Math.min(1, d.life / (d.max || 1)) * 0.95;
+        }
+        ctx.drawImage(dustSprite, d.x - d.r, d.y - d.r, d.r * 2, d.r * 2);
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(frame);
+    }
+    if (!reduce) requestAnimationFrame(frame);
+
+    let lastTrail = 0;
+    window.addEventListener('pointermove', (e) => {
+      if (reduce || isMobile) return;
+      const now = performance.now();
+      if (now - lastTrail < 55) return; lastTrail = now;
+      dust.push({ x: e.clientX, y: e.clientY, vx: rand(-11, 11), vy: rand(-7, 13), r: rand(4, 8), ph: 0, life: 1.0, max: 1.0, amb: false, tw: 0, g: 35 });
+    }, { passive: true });
+
+    /* ============================================================
+       6. FLUID AUTO-SCROLL WITH INSTANT MANUAL OVERRIDE
+       ============================================================ */
+    const autoBtn = $('autoScrollBtn');
+    const autoLabel = $('autoScrollLabel');
+    let autoScrolling = false;
+    let autoRafId = null;
+    let lastScrollFrame = 0;
+    let virtualScrollY = 0;
+    let startTimerId = null;
+
+    function syncAutoBtn() {
+      autoBtn.classList.toggle('active', autoScrolling);
+      autoBtn.setAttribute('aria-pressed', autoScrolling ? 'true' : 'false');
+      autoLabel.textContent = autoScrolling ? 'ఆటో స్క్రోల్' : 'నిలిపివేయబడింది';
+    }
+
+    function stopAutoScroll(byUser) {
+      if (startTimerId) { clearTimeout(startTimerId); startTimerId = null; }
+      autoScrolling = false;
+      if (autoRafId) { cancelAnimationFrame(autoRafId); autoRafId = null; }
+      syncAutoBtn();
+      if (byUser) {
+        document.documentElement.classList.add('smooth-nav');
+      }
+    }
+
+    function stepAutoScroll(now) {
+      if (!autoScrolling) return;
+      if (!lastScrollFrame) lastScrollFrame = now;
+      const dt = Math.min(0.033, Math.max(0.001, (now - lastScrollFrame) / 1000));
+      lastScrollFrame = now;
+
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      if (window.scrollY >= maxScroll - 1) {
+        stopAutoScroll(false);
+        return;
+      }
+
+      const speedPxPerSec = isMobile ? 20 : 24;
+      virtualScrollY = Math.min(maxScroll, Math.max(virtualScrollY, window.scrollY) + speedPxPerSec * dt);
+      const nextY = Math.round(virtualScrollY);
+      if (nextY !== window.scrollY) {
+        window.scrollTo({ top: nextY, behavior: 'instant' });
+      }
+      autoRafId = requestAnimationFrame(stepAutoScroll);
+    }
+
+    function startAutoScroll() {
+      if (reduce) return;
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      if (window.scrollY >= maxScroll - 1) return;
+      document.documentElement.classList.remove('smooth-nav');
+      autoScrolling = true;
+      lastScrollFrame = 0;
+      virtualScrollY = window.scrollY;
+      syncAutoBtn();
+      if (autoRafId) cancelAnimationFrame(autoRafId);
+      autoRafId = requestAnimationFrame(stepAutoScroll);
+    }
+
+    function handleUserScrollInterrupt(e) {
+      if (e && e.target && e.target.closest && e.target.closest('#autoScrollBtn')) return;
+      if (autoScrolling || startTimerId) {
+        stopAutoScroll(true);
+      }
+    }
+
+    window.addEventListener('wheel', handleUserScrollInterrupt, { passive: true });
+    window.addEventListener('touchstart', handleUserScrollInterrupt, { passive: true });
+    window.addEventListener('touchmove', handleUserScrollInterrupt, { passive: true });
+    window.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse' && e.button === 1) handleUserScrollInterrupt(e);
+    }, { passive: true });
+    window.addEventListener('keydown', (e) => {
+      const scrollKeys = ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' ', 'Home', 'End'];
+      if (scrollKeys.includes(e.key)) handleUserScrollInterrupt(e);
+    }, { passive: true });
+
+    autoBtn.addEventListener('click', () => {
+      if (autoScrolling) {
+        stopAutoScroll(true);
+        ping(659.25);
+      } else {
+        startAutoScroll();
+        ping(880);
+      }
+    });
+
+    /* ============================================================
+       7. INTERACTIONS & FLUID OPENING
+       ============================================================ */
+    const coverCard = $('coverCard');
+    if (!isMobile) {
+      coverCard.addEventListener('pointermove', (e) => {
+        const r = coverCard.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        coverCard.style.transform = `perspective(950px) rotateX(${(-y * 3.8).toFixed(2)}deg) rotateY(${(x * 3.8).toFixed(2)}deg)`;
+      });
+      coverCard.addEventListener('pointerleave', () => { coverCard.style.transform = ''; });
+    }
+
+    const lanterns = [$('lanternLeft'), $('lanternRight')];
+    function swing(el, amp) {
+      if (!el.animate || reduce) return;
+      el.animate([
+        { transform: `rotate(${amp}deg)`, offset: 0 },
+        { transform: `rotate(${-amp * 0.68}deg)`, offset: 0.28 },
+        { transform: `rotate(${amp * 0.42}deg)`, offset: 0.54 },
+        { transform: `rotate(${-amp * 0.2}deg)`, offset: 0.78 },
+        { transform: 'rotate(0deg)', offset: 1 }
+      ], { duration: 3200, easing: SILK });
+    }
+
+    const openBtn = $('openBtn'), coverScreen = $('cover-screen'), openGlow = $('openGlow');
+    let opened = false;
+
+    function finishOpen() {
+      coverScreen.classList.add('dismissed');
+      document.body.classList.remove('locked');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      virtualScrollY = 0;
+      autoBtn.classList.add('visible');
+      if (!reduce) {
+        startTimerId = setTimeout(() => {
+          startAutoScroll();
+        }, 2100);
+      }
+    }
+
+    function openInvitation() {
+      if (opened) return;
+      opened = true;
+      openingSound();
+
+      const [cx, cy] = centerOf(coverCard);
+      const canAnim = !reduce && typeof coverCard.animate === 'function';
+      coverCard.style.transform = '';
+      coverCard.style.pointerEvents = 'none';
+      coverScreen.classList.add('opening');
+
+      if (!canAnim) {
+        finishOpen();
+        lanterns.forEach((l) => l.classList.add('lit'));
+        return;
+      }
+
+      const dur = isMobile ? 1220 : 1450;
+
+      const cardAnim = coverCard.animate([
+        { transform: 'translate3d(0, 0, 0) scale(1)', opacity: 1, offset: 0 },
+        { transform: 'translate3d(0, 2px, 0) scale(0.988)', opacity: 1, offset: 0.2 },
+        { transform: 'translate3d(0, -18px, 0) scale(1.055)', opacity: 0, offset: 1 }
+      ], { duration: dur, easing: SILK, fill: 'forwards' });
+
+      [['coverTL', '-36px -36px'], ['coverBR', '36px 36px']].forEach(([id, tr]) => {
+        $(id).animate(
+          [{ transform: 'translate3d(0, 0, 0)' }, { transform: `translate3d(${tr.split(' ')[0]}, ${tr.split(' ')[1]}, 0)` }],
+          { duration: dur, easing: SILK, fill: 'forwards' }
+        );
+      });
+
+      openGlow.animate([
+        { opacity: 0, transform: 'scale(0.35)' },
+        { opacity: 0.85, transform: 'scale(0.82)', offset: 0.42 },
+        { opacity: 0, transform: 'scale(1.12)' }
+      ], { duration: dur + 120, easing: SILK, fill: 'forwards' });
+
+      const bg = coverScreen.animate(
+        [{ opacity: 1 }, { opacity: 0 }],
+        { duration: Math.round(dur * 0.76), delay: Math.round(dur * 0.24), easing: SILK, fill: 'both' }
+      );
+
+      bg.onfinish = () => {
+        finishOpen();
+        [bg, cardAnim].forEach((a) => { try { a.cancel(); } catch (_) {} });
+      };
+
+      const baseDelay = isMobile ? 340 : 540;
+      const stepDelay = isMobile ? 110 : 150;
+      const rise = (el, delay, dist) => el.animate(
+        [
+          { opacity: 0, transform: `translate3d(0, ${dist}px, 0)` },
+          { opacity: 1, transform: 'translate3d(0, 0, 0)' }
+        ],
+        { duration: 920, delay, easing: SILK, fill: 'backwards' }
+      );
+
+      [
+        ['.islamic-header', 0, 14],
+        ['.save-the-date', 1, 12],
+        ['.envelope-box', 2, 22],
+        ['.hero-couple', 3, 16],
+        ['.islamic-star-divider', 4, 10]
+      ].forEach(([sel, idx, dist]) => {
+        const el = document.querySelector(sel);
+        if (el) rise(el, baseDelay + idx * stepDelay, dist);
+      });
+
+      lanterns.forEach((l, i) => {
+        l.animate(
+          [{ opacity: 0, transform: 'translate3d(0, -60px, 0)' }, { opacity: 1, transform: 'translate3d(0, 0, 0)' }],
+          { duration: 1020, delay: baseDelay + 90 + i * 160, easing: SILK, fill: 'backwards' }
+        );
+      });
+
+      setTimeout(() => { lanterns[0].classList.add('lit'); sparks(...centerOf(lanterns[0]), 12); ping(880); }, baseDelay + 640);
+      setTimeout(() => { lanterns[1].classList.add('lit'); sparks(...centerOf(lanterns[1]), 12); ping(1174.66); }, baseDelay + 880);
+
+      [[180, 14, 240], [460, 15, 290], [760, 12, 210]].forEach(([d, n, sp]) => {
+        setTimeout(() => petalBurst(cx, cy + 35, n, sp), d);
+      });
+      setTimeout(() => sparks(cx, cy, 22), 180);
+      setTimeout(() => sparks(cx, cy - 10, 18), 540);
+    }
+
+    openBtn.addEventListener('click', openInvitation);
+
+    lanterns.forEach((el) => {
+      el.addEventListener('click', () => {
+        const lit = el.classList.toggle('lit');
+        const [x, y] = centerOf(el);
+        swing(el, lit ? 9 : 12);
+        if (lit) { sparks(x, y + 12, 14); ping(880); } else { ping(659.25); }
+      });
+    });
+
+    const envelopeBox = $('envelopeBox');
+    function toggleEnvelope() {
+      const open = envelopeBox.classList.toggle('open');
+      swish();
+      if (open) {
+        setTimeout(() => {
+          chime(true);
+          const r = envelopeBox.getBoundingClientRect();
+          sparks(r.left + r.width / 2, r.top + 40, 24);
+          petalBurst(r.left + r.width / 2, r.top + 70, 9, 135);
+        }, 680);
+      }
+    }
+    envelopeBox.addEventListener('click', toggleEnvelope);
+    envelopeBox.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleEnvelope(); } });
+
+    ['rosesRight', 'rosesLeft'].forEach((id) => {
+      const el = $(id);
+      el.addEventListener('click', () => {
+        el.classList.toggle('bloomed');
+        const [x, y] = centerOf(el);
+        petalBurst(x, y, 10, 175);
+        ping(783.99);
+      });
+    });
+
+    function swap(els, fn) {
+      els.forEach((e) => { e.style.opacity = 0; });
+      setTimeout(() => { fn(); els.forEach((e) => { e.style.opacity = 1; }); }, 280);
+    }
+
+    const duaBox = $('islamicDuaBox'), arabicText = $('arabicText'), arabicTranslation = $('arabicTranslation'), duaHint = $('duaHint');
+    let showingDua = false;
+    function toggleIslamicDua() {
+      showingDua = !showingDua;
+      duaBox.classList.toggle('dua-active', showingDua);
+      swap([arabicText, arabicTranslation, duaHint], () => {
+        if (showingDua) {
+          arabicText.textContent = "بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ";
+          arabicTranslation.textContent = "“అల్లాహ్ మీ ఇద్దరిని ఆశీర్వదించుగాక, మీపై తన అనుగ్రహాలను వర్షించుగాక మరియు మీ ఇద్దరినీ మంచిలో ఏకం చేయుగాక.”";
+          duaHint.textContent = "✦ బిస్మిల్లాహ్ చూడటానికి తాకండి ✦";
+        } else {
+          arabicText.textContent = "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم";
+          arabicTranslation.textContent = "అనంత కరుణామయుడు, అపార కృపాశీలుడైన అల్లాహ్ పేరిట";
+          duaHint.textContent = "✦ నికాహ్ ఆశీర్వాద దుఆ కోసం తాకండి ✦";
+        }
+      });
+      sparks(...centerOf(duaBox), 14);
+      ping(880);
+    }
+    duaBox.addEventListener('click', toggleIslamicDua);
+    duaBox.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleIslamicDua(); } });
+
+    const blessingStrip = $('blessingStrip'), blessingStripText = $('blessingStripText');
+    const blessings = [
+      "“మరియు ఆయన మీ మధ్య ప్రేమను, దయను నెలకొల్పాడు.” — సూరా అర్-రూమ్ (30:21)",
+      "“ఓ అల్లాహ్, వారి జీవితంలో సామరస్యం, బరకత్ మరియు శాశ్వత ఆనందాన్ని ప్రసాదించు.”",
+      "“విశ్వాసం, దయ మరియు జీవితాంతం తోడుగా నిలిచే రెండు హృదయాలు.”"
+    ];
+    let bi = 0;
+    function cycleBlessing() {
+      bi = (bi + 1) % blessings.length;
+      swap([blessingStripText], () => { blessingStripText.textContent = blessings[bi]; });
+      sparks(...centerOf(blessingStrip), 10);
+      ping(783.99);
+    }
+    blessingStrip.addEventListener('click', cycleBlessing);
+    blessingStrip.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); cycleBlessing(); } });
+
+    $('starDivider').addEventListener('click', () => {
+      chime(false);
+      sparks(...centerOf($('starDivider')), 26);
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) en.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal-on-scroll').forEach((el) => observer.observe(el));
+
+    const archBg = $('archBg');
+    let scrollTicking = false;
+    let currentArchOff = 0;
+    window.addEventListener('scroll', () => {
+      if (scrollTicking) return;
+      scrollTicking = true;
+      requestAnimationFrame(() => {
+        const targetOff = Math.min(window.scrollY * 0.11, 76);
+        currentArchOff += (targetOff - currentArchOff) * 0.25;
+        archBg.style.transform = `translate3d(-50%, ${currentArchOff.toFixed(2)}px, 0)`;
+        scrollTicking = false;
+      });
+    }, { passive: true });
+
+    const eventTime = new Date('2026-12-10T10:00:00').getTime();
+    const cdEl = $('countdownText');
+    function updateCountdown() {
+      const diff = eventTime - Date.now();
+      if (diff <= 0) { cdEl.textContent = 'ఈరోజు డిసెంబర్ 10, 2026!'; return; }
+      const days = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff % 86400000) / 3600000);
+      const mins = Math.floor((diff % 3600000) / 60000);
+      const secs = Math.floor((diff % 60000) / 1000);
+      cdEl.textContent = `${days} రోజులు ${hours} గంటలు ${mins} నిమిషాలు ${secs} సెకన్లు`;
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    const calGrid = $('calendarGrid');
+    ['సోమ', 'మంగళ', 'బుధ', 'గురు', 'శుక్ర', 'శని', 'ఆది'].forEach((d) => {
+      const el = document.createElement('div'); el.className = 'cal-dow'; el.textContent = d; calGrid.appendChild(el);
+    });
+    calGrid.appendChild(document.createElement('div'));
+    for (let day = 1; day <= 31; day++) {
+      const cell = document.createElement('div'); cell.className = 'cal-day';
+      if (day === 10) { cell.classList.add('marked'); cell.textContent = '♥'; cell.title = 'డిసెంబర్ 10, 2026'; }
+      else cell.textContent = day;
+      calGrid.appendChild(cell);
+    }
+  })();
+  </script>
+</body>
+</html>
+```[cite: 1]
